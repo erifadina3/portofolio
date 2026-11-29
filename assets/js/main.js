@@ -64,7 +64,7 @@
   /* ---------- Typing role (hero) ---------- */
   function initTypedRole() {
     var el = document.getElementById("typed");
-    var roles = ["QA Engineer", "Backend Developer", "API Tester"];
+    var roles = ["QA Engineer", "Backend Developer", "REST API Tester"];
     if (!el || reducedMotion) return;
 
     var roleIndex = 0;
