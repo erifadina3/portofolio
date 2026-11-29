@@ -1,35 +1,19 @@
-# Portfolio Nur Legia Erifadina
+# Nur Legia Erifadina | Portfolio
 
-Website portofolio pribadi berisi proyek, pelatihan, dan pengalaman organisasi.
+My personal portfolio website featuring my projects, training, and organization experience.
 
-**Live:** https://erifadina3.github.io/
+## Tech Stack
+HTML, CSS, and JavaScript.
 
-## Teknologi
-HTML, CSS, dan JavaScript biasa, di-hosting di GitHub Pages.
-
-## Struktur folder
+## Folder Structure
 ```
-├── index.html          Isi halaman
+├── index.html
 ├── README.md
 └── assets/
-    ├── css/            Tampilan
-    ├── js/             Interaksi
-    └── images/         Foto diri, proyek, dan organisasi
+    ├── css/
+    ├── js/
+    └── images/
 ```
 
-## Menjalankan di komputer
-Buka `index.html` langsung di browser.
-
-## Mengubah konten
-
-| Ingin mengubah | Edit di |
-| --- | --- |
-| Teks, proyek, link | `index.html` |
-| Warna | bagian `:root` di `assets/css/style.css` |
-| Foto | ganti file di `assets/images/` dengan nama yang sama |
-
-## Catatan
-Formulir kontak akan membuka aplikasi email pengunjung.
-
-## Kredit ikon
-Simple Icons (CC0) dan Font Awesome Free (CC BY 4.0).
+## Icon Credits
+Simple Icons (CC0) and Font Awesome Free (CC BY 4.0).
