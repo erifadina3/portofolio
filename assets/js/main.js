@@ -190,12 +190,15 @@
   }
 
   /* ---------- Contact form ---------- */
-  // Static sites cannot send email by themselves, so the form opens the visitor's
-  // email app with the message pre-filled. See README to connect a form service instead.
+  // Static sites cannot send email by themselves, so messages are sent through Web3Forms,
+  // which forwards them to the inbox linked to this access key (the key is safe to publish).
   function initContactForm() {
+    var ACCESS_KEY = "6c3a588d-99a3-4910-bf81-73fff5352f51";
     var form = document.getElementById("contact-form");
     var status = document.getElementById("form-status");
-    if (!form) return;
+    if (!form || !status) return;
+    var button = form.querySelector('button[type="submit"]');
+    status.textContent = "Your message will be sent straight to my inbox.";
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -203,11 +206,41 @@
       var name = String(data.get("name") || "").trim();
       var email = String(data.get("email") || "").trim();
       var message = String(data.get("message") || "").trim();
-      var subject = "Portfolio message from " + name;
-      var body = "Name: " + name + "\nEmail: " + email + "\n\n" + message;
-      window.location.href = "mailto:nlerifadina20@gmail.com?subject=" +
-        encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-      status.textContent = "Opening your email app. If nothing opens, email me directly at nlerifadina20@gmail.com.";
+      if (!name || !email || !message) {
+        status.textContent = "Please fill in your name, email, and message.";
+        return;
+      }
+      button.disabled = true;                // prevents sending the same message twice
+      status.textContent = "Sending...";
+
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          access_key: ACCESS_KEY,
+          subject: "Portfolio message from " + name,
+          from_name: "Portfolio website",
+          name: name,
+          email: email,
+          message: message
+        })
+      })
+        .then(function (response) {
+          return response.json().then(function (result) {
+            if (!response.ok || result.success === false) throw new Error(result.message);
+          });
+        })
+        .then(function () {
+          form.reset();
+          status.textContent = "Thank you! Your message has been sent.";
+        })
+        .catch(function () {
+          // Keep what the visitor typed so nothing is lost
+          status.textContent = "Sorry, the message could not be sent. Please email me directly at nlerifadina20@gmail.com.";
+        })
+        .then(function () {
+          button.disabled = false;
+        });
     });
   }
 
