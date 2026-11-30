@@ -17,4 +17,3 @@ HTML, CSS, and JavaScript.
 
 ## Icon Credits
 Simple Icons (CC0) and Font Awesome Free (CC BY 4.0).
-
